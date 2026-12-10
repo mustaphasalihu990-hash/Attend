@@ -5,7 +5,7 @@ PhysioProof is a student receipt submission form built with React, TypeScript, V
 ## Supabase setup
 
 1. Create a Supabase project.
-2. Copy `.env.example` to `.env.local` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` using the project URL and public anon/publishable key from the Supabase dashboard. Never use a service-role key in the browser or commit credentials.
+2. Copy `.env.example` to `.env.local` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` using the project URL and public publishable key from the Supabase dashboard. `VITE_SUPABASE_ANON_KEY` is also supported for older projects. Never use a service-role key in the browser or commit credentials.
 3. In the Supabase SQL Editor, run [`supabase/migrations/20260601000000_shared_submissions.sql`](./supabase/migrations/20260601000000_shared_submissions.sql).
 4. In **Authentication → Users**, create the owner account and set its password. Disable public account sign-ups; students submit without accounts.
 5. Copy the owner user's UUID and register it in the SQL Editor:
@@ -22,7 +22,7 @@ PhysioProof is a student receipt submission form built with React, TypeScript, V
    npm run dev
    ```
 
-Set the same two public Vite environment variables in the hosting provider before deploying. Restart the Vite server after editing `.env.local`.
+Set `VITE_SUPABASE_URL` and either `VITE_SUPABASE_PUBLISHABLE_KEY` or `VITE_SUPABASE_ANON_KEY` as environment variables in Vercel for the appropriate deployment environments, then redeploy so the build includes them. Restart the Vite server after editing `.env.local`.
 
 ## Access and storage
 
